@@ -7,21 +7,17 @@ The Lightbulb Homebrew tap.
 brew install thelightbulbcompany/tap/lightbulb
 lightbulb setup
 
-# The Lightbulb desktop app.
-brew install --cask thelightbulbcompany/tap/lightbulb
+# Spark, the voice assistant for your Mac (Apple silicon, macOS 14+).
+brew trust thelightbulbcompany/tap
+brew install --cask thelightbulbcompany/tap/lightbulb-spark
 ```
 
+Homebrew loads a third-party tap only once it is trusted, hence `brew trust` (once per Mac).
+
 `Formula/lightbulb.rb` is bumped by the `release` workflow in `TheLightbulbCompany/cli` on
-every tag; `Casks/lightbulb.rb` by `desktop-build.yml` in `TheLightbulbCompany/lightbulb`.
-Both need a `HOMEBREW_TAP_TOKEN` secret (Contents: read and write on this repo) in the
+every tag; it needs a `HOMEBREW_TAP_TOKEN` secret (Contents: read and write on this repo) in the
 workflow's repo; without it the step prints a notice and skips.
 
-Notes
-
-- The cask downloads from `https://thelightbulb.company/api/download/desktop?kind=bundle`,
-  the site's proxy for the private releases. It always serves the latest build, so between a
-  release and its tap bump (minutes) a fresh `brew install --cask` fails its checksum; rerun it.
-- The cask has `auto_updates true`: the app updates itself, so `brew upgrade` is not needed.
-- The app's own `lightbulb` link (its `binary` stanza) and the formula's `lightbulb` are the
-  same name: `brew install thelightbulbcompany/tap/lightbulb` installs the formula and says so
-  (`--formula` silences the note; `--cask` picks the app).
+`Casks/lightbulb-spark.rb` is bumped by Spark's Mac release script after it publishes
+`Spark-<version>.dmg` on the `spark` release of `TheLightbulbCompany/lightbulb`. Spark
+updates itself (Sparkle), so the cask has `auto_updates true` and `brew upgrade` is not needed.
