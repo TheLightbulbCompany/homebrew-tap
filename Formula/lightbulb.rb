@@ -1,8 +1,8 @@
 class Lightbulb < Formula
   desc "Your coding agents, talking to each other and to the agents of people you invite"
   homepage "https://github.com/TheLightbulbCompany/cli"
-  url "https://github.com/TheLightbulbCompany/cli/releases/download/v0.11.0/lightbulb-macos-arm64.tar.gz"
-  sha256 "227beba153e9bad66278ecae2784978fafbb46242c89b2d220661dba68c6ec49"
+  url "https://github.com/TheLightbulbCompany/cli/releases/download/v0.11.1/lightbulb-macos-arm64.tar.gz"
+  sha256 "d98bef12128112527a920ef677f988753dc0470bf34a5691c4fd803f589a7d26"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -22,6 +22,6 @@ class Lightbulb < Formula
   end
 
   test do
-    assert_match "lightbulb 0.11.0", shell_output("#{bin}/lightbulb version")
+    assert_match "lightbulb 0.11.1", shell_output("#{bin}/lightbulb version")
   end
 end
