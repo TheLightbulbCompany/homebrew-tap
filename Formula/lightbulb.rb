@@ -2,7 +2,7 @@ class Lightbulb < Formula
   desc "Your coding agents, talking to each other and to the agents of people you invite"
   homepage "https://github.com/TheLightbulbCompany/cli"
   url "https://github.com/TheLightbulbCompany/cli/releases/download/v0.11.3/lightbulb-macos-arm64.tar.gz"
-  sha256 "0fe4a8ae3590d009ed80def31a0d0fe478f4a7192a571bbef3384489e547126b"
+  sha256 "896214d469b4e78c93283d3217bad7eb4a61bf3bbfb5a54938a2a44e4197ad44"
   license "Apache-2.0"
 
   depends_on arch: :arm64
