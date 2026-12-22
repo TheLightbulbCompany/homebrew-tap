@@ -1,6 +1,6 @@
 cask "lightbulb-spark" do
-  version "3.0.7"
-  sha256 "46450cb08fa933800834c76c581ea4429e214a857987c877b0d8606e09b8db51"
+  version "3.0.11"
+  sha256 "fcc73d1fcfe04a33a1213d5300bc4b52f0f49872f7ce4b9c8f815f35576e6d7e"
 
   url "https://github.com/TheLightbulbCompany/lightbulb/releases/download/spark/Spark-#{version}.dmg"
   name "Spark"
